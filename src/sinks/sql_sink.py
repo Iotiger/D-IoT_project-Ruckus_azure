@@ -81,3 +81,4 @@ def insert_clients(engine: Engine, rows: List[Dict]) -> None:
         conn.execute(insert(clients), rows)
 
 
+
