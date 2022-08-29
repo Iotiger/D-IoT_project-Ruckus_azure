@@ -105,3 +105,4 @@ def insert_clients(engine: Engine, rows: List[Dict]) -> None:
 
 
 
+
