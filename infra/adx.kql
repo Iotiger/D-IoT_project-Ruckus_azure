@@ -1,0 +1,49 @@
+// Database: wifi_poc
+.create table AccessPointMetrics (
+    observed_at: datetime,
+    ap_name: string,
+    mac_address: string,
+    ip_address: string,
+    model: string,
+    firmware_version: string,
+    status: string,
+    ssid_list: string,
+    uptime: string
+)
+
+.create table ClientMetrics (
+    observed_at: datetime,
+    client_name: string,
+    mac_address: string,
+    ip_address: string,
+    connected_ap: string,
+    ssid: string,
+    connection_status: string,
+    signal_strength: int
+)
+
+// JSON mappings (for streaming ingest)
+.create table AccessPointMetrics ingestion json mapping 'ap_json_map' '[
+  {"column":"observed_at","path":"$.observed_at"},
+  {"column":"ap_name","path":"$.ap_name"},
+  {"column":"mac_address","path":"$.mac_address"},
+  {"column":"ip_address","path":"$.ip_address"},
+  {"column":"model","path":"$.model"},
+  {"column":"firmware_version","path":"$.firmware_version"},
+  {"column":"status","path":"$.status"},
+  {"column":"ssid_list","path":"$.ssid_list"},
+  {"column":"uptime","path":"$.uptime"}
+]'
+
+.create table ClientMetrics ingestion json mapping 'client_json_map' '[
+  {"column":"observed_at","path":"$.observed_at"},
+  {"column":"client_name","path":"$.client_name"},
+  {"column":"mac_address","path":"$.mac_address"},
+  {"column":"ip_address","path":"$.ip_address"},
+  {"column":"connected_ap","path":"$.connected_ap"},
+  {"column":"ssid","path":"$.ssid"},
+  {"column":"connection_status","path":"$.connection_status"},
+  {"column":"signal_strength","path":"$.signal_strength"}
+]'
+
+

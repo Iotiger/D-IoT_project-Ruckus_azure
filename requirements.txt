@@ -1,0 +1,11 @@
+azure-identity==1.17.1
+azure-keyvault-secrets==4.7.0
+azure-eventhub==5.12.2
+azure-kusto-data==4.4.1
+azure-kusto-ingest==4.4.1
+SQLAlchemy==2.0.35
+pyodbc==5.2.0
+python-dotenv==1.0.1
+orjson==3.10.7
+uvloop==0.20.0; platform_system != 'Windows'
+
